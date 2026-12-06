@@ -106,12 +106,12 @@
       ).join('') + '</div>';
     }
     function artwork(name) {
-      const img = `<img src="assets/${name}.png" alt="${name.replaceAll('-', ' ')}">`;
+      const img = `<img src="Plain text${name}.png" alt="${name.replaceAll('-', ' ')}">`;
       if (name.startsWith('motion-')) {
         return `<figure><button class="art-link" onclick="playMotion('${name}')">${img}<span class="action">▶ View animation</span></button></figure>`;
       }
       if (name === 'book-cover') {
-        return `<figure><a class="art-link" href="assets/new-york-city.pdf" target="_blank" rel="noopener">${img}<span class="action">Read the full book (59 PDF pages) ↗</span></a></figure>`;
+        return `<figure><a class="art-link" href="Plain textnew-york-city.pdf" target="_blank" rel="noopener">${img}<span class="action">Read the full book (59 PDF pages) ↗</span></a></figure>`;
       }
       return `<figure>${img}</figure>`;
     }
@@ -130,8 +130,8 @@
     const media = document.getElementById('media');
     function playMotion(name) {
       media.innerHTML = name === 'motion-1'
-        ? `<img src="assets/${name}.gif" alt="Animated typography">`
-        : `<video src="assets/${name}.mp4" controls autoplay muted playsinline></video>`;
+        ? `<img src="Plain text${name}.gif" alt="Animated typography">`
+        : `<video src="Plain text${name}.mp4" controls autoplay muted playsinline></video>`;
       viewer.showModal();
     }
     viewer.addEventListener('close', () => { media.innerHTML = ''; });
