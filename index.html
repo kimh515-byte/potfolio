@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyeyeon Kim | Typography Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e6e6e6; color: #151515; font-family: Helvetica, Arial, sans-serif; }
+    .toolbar { position: sticky; top: 0; z-index: 2; background: #222; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    button { font: inherit; cursor: pointer; }
+    .toolbar button, .close { background: white; color: #151515; border: 1px solid #ccc; padding: 8px 14px; }
+    .page { width: 960px; height: 540px; margin: 20px auto; padding: 36px; background: white; position: relative; overflow: hidden; break-after: page; }
+    .kicker { font-size: 10px; letter-spacing: 1.1px; }
+    h1 { font-size: 38px; letter-spacing: -1.3px; line-height: 1.04; margin: 9px 0 7px; }
+    p { font-size: 13px; line-height: 18px; margin: 0; max-width: 810px; }
+    .cover h1 { font-size: 88px; line-height: .91; letter-spacing: -4px; margin-top: 103px; }
+    .coverinfo { margin-top: 30px; font-size: 15px; line-height: 22px; }
+    .coverinfo strong { font-size: 19px; }
+    a { color: inherit; }
+    .contact { margin-top: 8px; font-size: 12px; }
+    .contents { position: absolute; right: 36px; top: 180px; width: 275px; font-size: 13px; line-height: 2.1; }
+    .contents div:not(.kicker) { border-top: 1px solid #ddd; padding: 4px 0; }
+    .art { display: flex; gap: 22px; height: 350px; margin-top: 16px; align-items: stretch; justify-content: center; }
+    figure { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    figure img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .art-link { border: 0; padding: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none; }
+    .art-link img { flex: 1; height: 0; }
+    .action { font-size: 12px; padding-top: 8px; text-decoration: underline; }
+    .art-link:hover .action { color: #666; }
+    .typegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 24px; }
+    .typegrid h2 { font-size: 16px; border-bottom: 1px solid #bbb; padding-bottom: 9px; margin: 0 0 10px; }
+    .typegrid p { font-size: 11px; color: #444; margin-bottom: 8px; }
+    .typegrid strong { font-size: 15px; color: #151515; }
+    footer { position: absolute; bottom: 19px; left: 36px; right: 36px; border-top: 1px solid #bbb; padding-top: 8px; display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .3px; }
+    dialog { border: 0; padding: 16px; background: white; width: min(760px, 92vw); max-height: 92vh; }
+    dialog::backdrop { background: #000c; }
+    .viewer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    #media img, #media video { display: block; margin: auto; max-width: 100%; max-height: 72vh; }
+    @page { size: 10in 5.625in; margin: 0; }
+    @media print {
+      body { background: white; }
+      .toolbar, dialog, .action { display: none !important; }
+      .page { margin: 0; }
+      .page:last-child { break-after: auto; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main id="portfolio">
+    <section class="page cover">
+      <div class="kicker">PARSONS SCHOOL OF DESIGN / FALL 2026</div>
+      <h1>Typography<br>Portfolio</h1>
+      <div class="coverinfo">
+        <strong>Hyeyeon Kim</strong><br>
+        Core 1: Typography Studio<br>
+        Parsons School of Design
+        <div class="contact"><a href="mailto:kimh515@newschool.edu">kimh515@newschool.edu</a></div>
+      </div>
+      <aside class="contents">
+        <div class="kicker">SELECTED WORKS / 2026</div>
+        <div>01 &nbsp; Typographic Gradients</div>
+        <div>02 &nbsp; Dynamic Words + Mantra Merch</div>
+        <div>03 &nbsp; Manifesto Poster</div>
+        <div>04 &nbsp; WikiBook</div>
+      </aside>
+    </section>
+  </main>
+  <dialog id="viewer">
+    <div class="viewer-head">
+      <strong>Motion Study</strong>
+      <button class="close" onclick="document.getElementById('viewer').close()">Close ×</button>
+    </div>
+    <div id="media"></div>
+  </dialog>
+  <script>
+    const p1 = '01 / TYPOGRAPHIC GRADIENTS';
+    const p2 = '02 / DYNAMIC WORDS + MANTRA MERCH';
+    const p3 = '03 / MANIFESTO POSTER';
+    const p4 = '04 / WIKIBOOK';
+    const pages = [
+      [p1, 'Rhythm', 'Exploring how changes in typeface and weight create a visual rhythm within a single word.', ['word']],
+      [p1, 'Letterforms', 'Combining individual letterforms to explore contrast and continuity.', ['letter']],
+      [p1, 'Typeface study', 'Typefaces selected for the word and letter gradient experiments.', []],
+      [p2, 'Enjoy life, be kind', 'A personal mantra expressed through bold typography, repetition, color and distortion.', ['mantra-blue', 'mantra-yellow', 'mantra-green']],
+      [p2, 'Type in motion', 'Selected still frames from motion experiments.', ['motion-1', 'motion-2', 'motion-3']],
+      [p2, 'Everyday objects', 'The mantra moves beyond the screen through pin button and sticker mockups.', ['pin', 'sticker']],
+      [p3, 'Independence', 'A bilingual reinterpretation of the Korean Declaration of Independence of March 1, 1919, using scale, hierarchy and contrast.', ['poster-1', 'poster-2']],
+      [p3, 'Visual explorations', 'Selected variations exploring the relationship between Korean and English typography.', ['poster-3', 'poster-4', 'poster-5', 'poster-6']],
+      [p3, 'March 1, 1919', 'Numerical forms and contrasting compositions communicate the historical date.', ['poster-7', 'poster-8', 'poster-9', 'poster-10']],
+      [p4, 'New York City', 'A printed interpretation of Wikipedia, using bold typography, structured navigation and urban photography.', ['book-cover']],
+      [p4, 'Editorial system', 'Chapter numbers, a table of contents and page numbers create a consistent reading experience.', ['book-contents', 'book-history']],
+      [p4, 'Inside the book', 'Selected spreads show the relationship between text, photography and white space.', ['book-geography', 'book-people', 'book-culture']]
+    ];
+    const types = [
+      ['Word gradient', ['Bodoni 72|Giambattista Bodoni · Linotype', 'Baskerville|John Baskerville · Monotype', 'Optima|Hermann Zapf · Linotype', 'Avenir Next|Adrian Frutiger & Akira Kobayashi · Linotype', 'Futura|Paul Renner · Bauer Type Foundry']],
+      ['Letter gradient', ['R — Helvetica Neue|Max Miedinger & Eduard Hoffmann · Linotype', 'H — Arial|Robin Nicholas & Patricia Saunders · Monotype', 'Y — Neue Haas Grotesk Display Pro|Christian Schwartz · Linotype', 'T — Acumin Pro|Robert Slimbach · Adobe Originals', 'H — Avenir Next Condensed|Adrian Frutiger & Akira Kobayashi · Linotype', 'M — Proxima Nova|Mark Simonson · Mark Simonson Studio']]
+    ];
+    function typeStudy() {
+      return '<div class="typegrid">' + types.map(([title, list]) =>
+        `<div><h2>${title}</h2>${list.map(item => {
+          const [name, designer] = item.split('|');
+          return `<p><strong>${name}</strong><br>${designer}</p>`;
+        }).join('')}</div>`
+      ).join('') + '</div>';
+    }
+    function artwork(name) {
+      const img = `<img src="assets/${name}.png" alt="${name.replaceAll('-', ' ')}">`;
+      if (name.startsWith('motion-')) {
+        return `<figure><button class="art-link" onclick="playMotion('${name}')">${img}<span class="action">▶ View animation</span></button></figure>`;
+      }
+      if (name === 'book-cover') {
+        return `<figure><a class="art-link" href="assets/new-york-city.pdf" target="_blank" rel="noopener">${img}<span class="action">Read the full book (59 PDF pages) ↗</span></a></figure>`;
+      }
+      return `<figure>${img}</figure>`;
+    }
+    const portfolio = document.getElementById('portfolio');
+    pages.forEach(([project, title, description, images]) => {
+      const section = document.createElement('section');
+      section.className = 'page';
+      section.innerHTML = `<div class="kicker">${project}</div><h1>${title}</h1><p>${description}</p>` +
+        (images.length ? `<div class="art">${images.map(artwork).join('')}</div>` : typeStudy());
+      portfolio.appendChild(section);
+    });
+    document.querySelectorAll('.page').forEach((page, i) => {
+      page.insertAdjacentHTML('beforeend', `<footer><span>HYEYEON KIM</span><span>CORE 1: TYPOGRAPHY STUDIO</span><span>${String(i + 1).padStart(2, '0')}</span></footer>`);
+    });
+    const viewer = document.getElementById('viewer');
+    const media = document.getElementById('media');
+    function playMotion(name) {
+      media.innerHTML = name === 'motion-1'
+        ? `<img src="assets/${name}.gif" alt="Animated typography">`
+        : `<video src="assets/${name}.mp4" controls autoplay muted playsinline></video>`;
+      viewer.showModal();
+    }
+    viewer.addEventListener('close', () => { media.innerHTML = ''; });
+  </script>
+</body>
+</html>
